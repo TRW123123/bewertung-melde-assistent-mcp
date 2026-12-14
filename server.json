@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "de.ki-automatisieren/bewertung-melde-assistent",
-  "title": "Bewertungs-Melde-Assistent (Google Reviews)",
-  "description": "Wann sich die Meldung einer Google-Rezension lohnt (Google-Hilfe) + neutrale Antwort-Vorlagen.",
+  "title": "Bewertungs-Melde-Assistent (Google Reviews) / Google Review Report Helper",
+  "description": "Google-Bewertung melden? Checkliste nach Google-Hilfe + neutrale Antwort-Vorlagen für Rezensionen. English: Google review reporting checklist and neutral reply templates, read-only.",
   "version": "0.2.0",
-  "websiteUrl": "https://ki-automatisieren.de/start/",
+  "websiteUrl": "https://ki-automatisieren.de",
   "repository": {
     "url": "https://github.com/TRW123123/bewertung-melde-assistent-mcp",
     "source": "github"

@@ -5,7 +5,7 @@ Remote-MCP-Server für lokale Betriebe: Lohnt es sich, eine Google-Rezension bei
 **Keine Rechtsberatung, keine Garantie, dass Google etwas entfernt.** Kein Google-API, kein LLM, keine Abrufe, nichts wird gespeichert oder gepostet.
 
 - Registry-Name (vorbereitet, nicht eingereicht): `de.ki-automatisieren/bewertung-melde-assistent`
-- Website: https://www.ki-automatisieren.de
+- Website: https://ki-automatisieren.de
 - Entwickler: KI-Automatisieren (Safak Tepecik)
 - Lizenz: MIT
 - Transport: Streamable HTTP, JSON-RPC 2.0 auf `POST /mcp`; `GET /health`; Protokollversionen 2025-03-26, 2025-06-18, 2025-11-25
