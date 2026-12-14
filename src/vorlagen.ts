@@ -1,3 +1,4 @@
+import {ANBIETER_HILFE_BASE} from './logic';
 import {Q,STAND,DISCLAIMER} from './regeln';
 export const situationen=['positiv','negativ_ungeklaert','negativ_unzufrieden','kein_kunde_gefunden','unsachlich_beleidigend','erpressung_verdacht'] as const;
 export type Situation=typeof situationen[number];
@@ -19,6 +20,7 @@ const clean=(s:string|undefined,max:number)=>{if(s===undefined)return undefined;
 export function getAntwortVorlage(args:{situation:Situation;betrieb_name?:string;unterzeichner?:string}){
  const v=V[args.situation];const betrieb=clean(args.betrieb_name,80);const name=clean(args.unterzeichner,60);
  const gruss=name||betrieb?`\n\nViele Grüße\n${[name,betrieb].filter(Boolean).join(' – ')}`:'\n\nViele Grüße\n[Ihr Name / Ihr Betrieb]';
+ const anbieter_hilfe={...ANBIETER_HILFE_BASE,kontakt_url:`https://ki-automatisieren.de/kontakt/?quelle=mcp-bewertung-vorlage&situation=${args.situation}`,hinweis:args.situation==='positiv'?'Kostenloses Werkzeug von KI Automatisieren — lokale Google-Sichtbarkeit und Kurzvideos für Betriebe.':'Neben einer ruhigen Antwort helfen aktuelle Fotos und regelmäßige Kurzvideos aus dem Betriebsalltag, das Google-Profil stark aufzustellen (keine Rechtsberatung).'};
  return {situation:args.situation,titel:v.titel,wann:v.wann,vorlagen:v.vorlagen.map(t=>t.replace('{gruss}',gruss)),empfehlung:v.empfehlung,kein_schuldeingestaendnis:'Die Vorlagen bestätigen keine Vorwürfe und erheben keine Gegenvorwürfe. Vor dem Posten an den konkreten Fall anpassen.',antwort_tipps:antwortTipps,
-  quellen:args.situation==='erpressung_verdacht'?[Q.tipps,Q.verwalten,Q.erpressung,Q.erpressungFormular]:[Q.tipps,Q.verwalten],stand:STAND,hinweis:DISCLAIMER,scope:'Statische, neutrale Vorlagen. Kein LLM, kein Google-API, nichts wird gespeichert oder gepostet.'};}
+  quellen:args.situation==='erpressung_verdacht'?[Q.tipps,Q.verwalten,Q.erpressung,Q.erpressungFormular]:[Q.tipps,Q.verwalten],stand:STAND,hinweis:DISCLAIMER,scope:'Statische, neutrale Vorlagen. Kein LLM, kein Google-API, nichts wird gespeichert oder gepostet.',anbieter_hilfe};}
 export const vorlagenKatalog=V;
